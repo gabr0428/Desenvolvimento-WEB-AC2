@@ -1,0 +1,32 @@
+<h3>Lista de Tarefas</h3>
+
+@if (tarefas.length === 0) {
+  <p class="text-muted">Nenhuma tarefa cadastrada.</p>
+} @else {
+  <ul class="list-group" style="max-width:620px">
+    @for (t of tarefas; track t.id) {
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <strong [ngClass]="{ 'text-decoration-line-through': t.concluida }">
+            {{ t.descricao }}
+          </strong>
+          <small class="text-muted d-block">
+            Peso: {{ t.peso }} — Prazo: {{ t.prazo | date:'dd/MM/yyyy' }}
+          </small>
+        </div>
+        <div class="d-flex gap-2">
+          <button 
+            class="btn btn-outline-success btn-sm"
+            (click)="marcarConcluida(t.id)">
+            {{ t.concluida ? 'Desmarcar' : 'Concluir' }}
+          </button>
+          <button 
+            class="btn btn-outline-danger btn-sm"
+            (click)="remover(t.id)">
+            Remover
+          </button>
+        </div>
+      </li>
+    }
+  </ul>
+}

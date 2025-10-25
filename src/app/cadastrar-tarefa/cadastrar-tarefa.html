@@ -1,0 +1,8 @@
+<h3>Cadastrar Livro</h3>
+
+<form (ngSubmit)="salvar()" class="d-grid gap-2" style="max-width:420px">
+  <input class="form-control" [(ngModel)]="descricao" name="descricao" placeholder="descricao da tarefa" required>
+  <input class="form-control" [(ngModel)]="prazo"  name="prazo"  type="date" placeholder="prazo da tarefa"  required>
+  <input class="form-control" [(ngModel)]="peso"    name="peso"    type="number" placeholder="Ano" required>
+  <button class="btn btn-success" type="submit">Salvar</button>
+</form>
